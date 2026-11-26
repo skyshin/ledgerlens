@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens — Know what every AI agent costs, before the bill lands</title>
+<meta name="description" content="LedgerLens is the spend control plane for agentic AI. One ledger across your model gateways, coding assistants and SaaS agents: cost per outcome, in real time, with circuit breakers that stop runaway spend automatically.">
+<style>
+  :root { --bg:#0b1220; --panel:#111a2e; --panel2:#0e1626; --ink:#e8eef7; --muted:#9fb0c7; --line:#22304d; --accent:#34d399; --accent2:#7dd3fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  a { color:var(--accent2); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header { padding:28px 0 8px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:.2px; }
+  .logo span { color:var(--accent); }
+  .pill { border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; color:var(--muted); }
+  .hero { padding:72px 0 56px; }
+  h1 { font-size:44px; line-height:1.12; margin:0 0 18px; letter-spacing:-.5px; }
+  h1 em { font-style:normal; color:var(--accent); }
+  .sub { font-size:19px; color:var(--muted); max-width:640px; margin:0 0 28px; }
+  .cta { display:inline-block; background:var(--accent); color:#06281c; font-weight:700; padding:14px 28px; border-radius:10px; text-decoration:none; font-size:17px; }
+  .cta:hover { filter:brightness(1.08); }
+  .cta-note { color:var(--muted); font-size:14px; margin-top:12px; }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-size:26px; margin:0 0 8px; letter-spacing:-.3px; }
+  .kicker { color:var(--accent); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+  .lede { color:var(--muted); margin:0 0 28px; max-width:640px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .stat b { display:block; font-size:34px; color:var(--accent); line-height:1.1; }
+  .stat p { margin:10px 0 0; color:var(--ink); font-size:15px; }
+  .stat small { display:block; margin-top:10px; color:var(--muted); font-size:12px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .step h3 { margin:0 0 8px; font-size:18px; }
+  .step h3 .n { color:var(--accent); margin-right:6px; }
+  .step p { margin:0; color:var(--muted); font-size:15px; }
+  .checklist { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .checklist li { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-size:16px; }
+  .checklist li b { color:var(--accent); margin-right:8px; }
+  .plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .plan { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .plan h3 { margin:0 0 4px; font-size:17px; }
+  .plan .price { font-size:26px; font-weight:800; margin:6px 0 10px; }
+  .plan p { margin:0; color:var(--muted); font-size:14px; }
+  .plan.hot { border-color:var(--accent); }
+  .pilot { background:var(--panel2); border:1px solid var(--accent); border-radius:16px; padding:28px; }
+  .pilot p { margin:0 0 16px; font-size:17px; }
+  .form-wrap { background:#fff; border-radius:14px; overflow:hidden; }
+  .form-wrap iframe { display:block; width:100%; height:980px; border:0; }
+  .form-fallback { text-align:center; color:var(--muted); font-size:14px; margin-top:12px; }
+  footer { padding:40px 0 56px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  footer .tag { font-weight:700; color:var(--ink); }
+  @media (max-width:720px) {
+    h1 { font-size:32px; }
+    .stats, .steps, .plans { grid-template-columns:1fr; }
+    .hero { padding:48px 0 36px; }
+    .form-wrap iframe { height:1150px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Ledger<span>Lens</span></div>
+    <div class="pill">Agentic FinOps</div>
+  </header>
+
+  <div class="hero">
+    <h1>Know what every AI agent costs — <em>before the bill lands.</em></h1>
+    <p class="sub">LedgerLens is the spend control plane for agentic AI. One ledger across your model gateways, coding assistants and SaaS agents: cost per outcome, in real time, with circuit breakers that stop runaway spend automatically.</p>
+    <a class="cta" href="#waitlist">Join the waitlist</a>
+    <p class="cta-note">Be first in line for the pilot. Free tier included.</p>
+  </div>
+
+  <section>
+    <div class="kicker">The problem</div>
+    <h2>Total AI spend is visible. What each agent, task and customer costs is not — until the invoice arrives.</h2>
+    <div class="stats">
+      <div class="stat"><b>98%</b><p>of FinOps teams now manage AI spend — but only 44% track per-unit inference cost.</p><small>FinOps Foundation 2026 survey, 1,192 practitioners</small></div>
+      <div class="stat"><b>56%</b><p>of CEOs have seen neither increased revenue nor cost reduction from AI.</p><small>PwC 2026 Global CEO Survey, 4,454 CEOs</small></div>
+      <div class="stat"><b>80% → 65%</b><p>Cloud efficiency fell in 2026 while AI spend exploded.</p><small>CloudZero, 2026</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">How it works</div>
+    <h2>Three steps. No code changes.</h2>
+    <p class="lede">Read-only connectors. A deterministic ledger. Automatic enforcement.</p>
+    <div class="steps">
+      <div class="step"><h3><span class="n">1.</span> Connect</h3><p>Read-only connectors to model gateways (OpenAI, Anthropic, Bedrock, Vertex, Azure OpenAI), coding assistants (Copilot, Cursor, Claude Code), SaaS agents and cloud billing — normalised on FOCUS 1.4.</p></div>
+      <div class="step"><h3><span class="n">2.</span> Attribute</h3><p>Every token, call and GPU-second is mapped by a rule-based engine to team, product, customer and outcome. Same input, same ledger — finance can re-derive and sign it. No LLM in the ledger itself.</p></div>
+      <div class="step"><h3><span class="n">3.</span> Enforce</h3><p>A finite-state-machine policy engine with budgets, per-customer caps and anomaly thresholds. A runaway chain gets paused, rerouted to a cheaper model, downgraded, or held for approval — with a tamper-evident audit log of every intervention.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">What you get</div>
+    <h2>Cost per outcome, not just a total.</h2>
+    <ul class="checklist">
+      <li><b>✓</b> Cost per customer, per ticket resolved, per report generated, per dollar of revenue.</li>
+      <li><b>✓</b> Forecast vs budget, anomaly alerts, and board-ready AI P&amp;L reports.</li>
+      <li><b>✓</b> The first time it stops a runaway agent chain, it has paid for itself.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="kicker">Pricing</div>
+    <h2>Start free. Pay when it saves you money.</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><div class="price">$0</div><p>1 workspace, 1M tokens/mo tracked, 30-day history.</p></div>
+      <div class="plan hot"><h3>Pro</h3><div class="price">$99/mo</div><p>5 workspaces, 50M tokens/mo, circuit breakers, FOCUS export.</p></div>
+      <div class="plan"><h3>Team</h3><div class="price">$299/mo</div><p>20 workspaces, 500M tokens/mo, SSO, anomaly detection, board P&amp;L reports.</p></div>
+      <div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><p>Unlimited volume, on-prem/VPC deployment, custom policies, audit support.</p></div>
+    </div>
+    <p class="lede" style="margin-top:20px;">Optional savings share: 10% of measured, verified savings, capped at $2,000/mo.</p>
+  </section>
+
+  <section>
+    <div class="pilot">
+      <div class="kicker">Pilot</div>
+      <h2>Piloting with 3–5 ML teams now.</h2>
+      <p>Pilot teams get the Team tier free during the pilot and a savings report they can take to their CFO.</p>
+      <a class="cta" href="#waitlist">Apply for the pilot</a>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="kicker">Waitlist</div>
+    <h2>Join the waitlist.</h2>
+    <p class="lede">Work email, company, roughly how many AI tools you run — and your biggest AI-spend pain, if you want to share it.</p>
+    <div class="form-wrap">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScnmfLOwAM36XzXnE4QKpJ8H0lemltxZBo4blACalSVYukTrA/viewform?embedded=true" title="LedgerLens waitlist">Loading…</iframe>
+    </div>
+    <p class="form-fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLScnmfLOwAM36XzXnE4QKpJ8H0lemltxZBo4blACalSVYukTrA/viewform" target="_blank" rel="noopener">Open the waitlist form directly</a>.</p>
+  </section>
+
+  <footer>
+    <p><span class="tag">LedgerLens</span> — the spend control plane for agentic AI.</p>
+    <p>Built on deterministic, auditable financial telemetry.</p>
+  </footer>
+</div>
+</body>
+</html>
