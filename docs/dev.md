@@ -42,6 +42,26 @@ See `CLAUDE.md` — the instructions file Claude Code sessions read first. In sh
 3. Small diffs, tests first for the attribution engine, and never mutate ledger rows.
 4. When a session hits an ambiguity, it stops and asks Sean (via the operator) rather than guessing — guessing in the ledger is a trust bug.
 
+### Harness pattern (multi-agent sessions)
+
+For long-running work with several agents (the post–Dec 15 build pattern):
+
+- **Progress file:** one `docs/progress.md` (or a per-feature progress file) is the single source of truth for what is done, what is next, and what is blocked. Agents update it at the end of every session; no session starts without reading it.
+- **JSON feature list:** features are listed in a JSON file with a pass/fail status each; edits are **passes-only** — an agent may only mark a feature passed when its tests pass, never by editing the list to make a failure disappear.
+- **One feature per session:** a session works on exactly one feature, end to end, and runs the end-to-end check before starting new work.
+- **Single-writer rule:** one agent writes a given file at a time. Parallel agents read freely; a reviewer works in a clean context and never edits the file under review.
+- **Invariants restated in every delegation:** the never-do list from `CLAUDE.md` is restated in every fresh session brief — subagents do not inherit rules, so nothing is assumed to carry over.
+
+### Handoff template (agent-to-agent)
+
+Every handoff between agents (or between a session and the next) uses this fixed template — no free-form handoffs:
+
+1. **What was done:** files changed, tests run, result.
+2. **What is next:** the next concrete step, with the file or command.
+3. **What is blocked:** what is waiting on whom, and what would unblock it.
+4. **Open questions:** anything ambiguous, with the options considered.
+5. **Invariants restated:** the never-do list (never mutate a ledger row, never put generative AI in the ledger, never guess at ledger ambiguity, never bypass workspace isolation).
+
 ### How Gemini fits
 
 - **Research:** market, competitor, and vendor-API research; deep research reports live in Google Drive and are linked from the relevant decision record.

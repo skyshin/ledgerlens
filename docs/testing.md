@@ -51,12 +51,22 @@ The harness runs the whole pipeline (ingestion → attribution → policy) again
 
 The harness runs on every PR touching attribution or policy, and nightly on `main`. **A regression fails the PR.**
 
-## 5. What is NOT tested here
+## 5. Eval-metric integrity: perturbation testing, Trust Layer scoring, pass^k
+
+The eval harness measures the product, so the harness itself is tested — an eval that cannot detect a broken agent is worse than no eval. (Sources: Sediqin et al., "A Trust Layer for Agent Evaluation", arXiv:2610.07274, Oct 2026; Teja et al., "Reliable User Simulation in Complex Multi-Step Workflows", arXiv:2611.34044, Nov 2026; research report 2026-11-29 §3.)
+
+- **Perturbation-testing of eval metrics.** For every metric the harness reports, inject a deliberately broken simulator and confirm the score drops: an *accept-broken-work* simulator (marks broken output as passed), a *goal-swap* simulator (answers a different task than the one assigned), and an *early-stop* simulator (declares success before the work is done). A metric whose score does not drop under a broken simulator is not a metric — it is a decoration, and it is removed or fixed before the eval ships.
+- **Trust Layer 4-check scoring.** Every eval result is scored on four checks, and a result that fails any check is flagged, not trusted: (1) **re-grade** — the same run re-scored by an independent judge agrees with the original grade; (2) **provenance** — every claimed outcome cites the ledger record or trace that produced it; (3) **claim-vs-outcome** — the agent's claimed result matches the environment's recorded outcome; (4) **repeat-stability** — the same workload re-run gives the same verdict. Only ~23% of recorded agent passes survive all four checks in the literature (Sediqin et al.) — expect most raw passes to fail at least one check, and treat that as the harness working.
+- **pass^k, not pass@k, for money-moving paths.** For any path that can move money (interventions, budget enforcement, report generation), the bar is **pass^k**: all k trials pass. pass@k (at least one of k trials passes) is not accepted for these paths — a breaker that works once in five tries is a broken breaker.
+- **Assistant-persona sweeps.** Simulator-based evals must sweep the assistant persona as a required dimension: the same workload run under different assistant personas (e.g. terse vs verbose, cautious vs aggressive). Simulator fidelity swings widely by persona (62.8%–92.8% in the literature), so a result measured under one persona is reported as such and never generalised.
+- **ReUST-style state tracking for simulators (≥70B-class models only).** Simulators in the harness track explicit state across turns — including the last outcome — rather than relying on the model's memory of the conversation. This is restricted to ≥70B-class models: smaller models do not track state reliably enough for the harness to trust their simulations.
+
+## 6. What is NOT tested here
 
 - **LLM quality.** There is no generative AI in the ledger, so there is no "did the model do a good job" test. If an LLM is ever approved for *explaining* anomalies (PRD.md §7), its explanations are tested for grounding (every claim cites a ledger figure) — but that is a separate, future test plan.
 - **Vendor API behaviour.** Vendor APIs are mocked in tests (recorded responses as fixtures). Live vendor behaviour is verified in staging against sandbox accounts, not in CI.
 
-## 6. Test data rules
+## 7. Test data rules
 
 - All fixtures use obviously fake values (`sk-test-...`, `acme-test`, `customer-test-001`). No real credentials, no real customer data, no real prompt text — ever.
 - Pilot data is never used in tests without the pilot team's explicit consent, and is anonymised before it enters the regression corpus.

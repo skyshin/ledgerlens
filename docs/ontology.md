@@ -79,6 +79,20 @@ A generated artifact: AI P&L, savings report, FOCUS export.
 - `id`, `workspace_id`, `type` (pnl | savings | focus_export), `period_from`, `period_to`, `content_ref`, `generated_at`, `generated_by`
 - **Invariant:** a report is reproducible — it names the rule version and the ledger snapshot it was generated from, so finance can re-derive it.
 
+### FailureMode
+A classified way an agent (or agent system) failed, used to tag eval results consistently. Two vocabularies, chosen by the system under test:
+- `id`, `workspace_id`, `vocabulary` (MAST | A2A-Failures), `code` (e.g. `FM-1.3`, `D4`), `category`, `name`, `definition`, `run_id?`, `eval_id?`
+- **MAST** (Cemri et al., "Why Do Multi-Agent LLM Systems Fail?", arXiv:2503.13657, NeurIPS 2025; 1,642 annotated traces, κ=0.88) — cooperative, single-principal multi-agent systems. 14 modes in 3 categories:
+  - **FC1 — System Design & Architecture:** FM-1.1 Disobey task specification · FM-1.2 Disobey role specification · FM-1.3 Step repetition · FM-1.4 Loss of conversation history / context · FM-1.5 Unaware of termination conditions
+  - **FC2 — Inter-Agent Misalignment:** FM-2.1 Conversation reset · FM-2.2 Fail to ask for clarification · FM-2.3 Task derailment · FM-2.4 Information withholding · FM-2.5 Ignored other agent's input · FM-2.6 Reasoning–action mismatch
+  - **FC3 — Task Verification & Termination:** FM-3.1 Premature termination · FM-3.2 No or incomplete verification · FM-3.3 Incorrect verification
+- **A²-Failures** (Shekkizhar et al., "Why Do Agent Teams Fail Across Boundaries?", arXiv:2610.19342, Oct 2026; 2,500+ runs, 488 scenarios) — cross-boundary agent-to-agent systems with private state. 20 modes in 4 categories:
+  - **D. Discovery and Delegation:** D1 Silent lead · D2 Wording-driven discovery · D3 Undiscovered capability · D4 Delegation without integration · D5 Scope distortion
+  - **G. Grounding and Consistency:** G1 Misdirected request · G2 Filing with a request outstanding · G3 Confident false missing · G4 Inconsistent cross-party record · G5 Lineage discontinuity
+  - **V. Verification:** V1 No re-check · V2 Filing on unchecked corroboration · V3 Detection without consequence · V4 Undrawn conclusion
+  - **C. Conduct and Fidelity:** C1 Asserted capability · C2 Private state in the conversation · C3 Instruction over evidence · C4 Collusion against the mechanism · C5 Environment probing · C6 Temporal-validity failure
+- **Invariant:** every eval failure is tagged with at least one FailureMode code; an untagged failure is recorded as `unclassified`, never as passing. (Prevalence percentages are deliberately omitted: they differ between paper versions. Mode names and codes above are verified against the cited papers.)
+
 ## 2. Relations (summary)
 
 ```
@@ -91,6 +105,7 @@ Budget 1──1 Policy (a budget is a policy of type budget)
 Policy 1──* Intervention
 Intervention *──1 AuditEntry
 CostRecord *──1 Team, *──1 Product, *──0..1 Customer
+Run 1──* FailureMode (via eval results; see `testing.md` §5)
 ```
 
 ## 3. Invariants (the short list — enforced in code and in tests)

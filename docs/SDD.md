@@ -102,7 +102,7 @@ Full definitions, relations, and invariants live in `ontology.md`. Summary of th
 | Endpoint | Purpose |
 |---|---|
 | `GET /v1/spend/summary?workspace_id=&from=&to=&group_by=team\|product\|customer\|agent` | Aggregated spend |
-| `GET /v1/spend/per-outcome?metric=per_ticket\|per_customer\|per_revenue` | Cost per outcome |
+| `GET /v1/spend/per-outcome?metric=per_ticket\|per_customer\|per_revenue\|per_resolved_task` | Cost per outcome — cost per resolved task is the headline value metric (PRD §6) |
 | `GET /v1/budgets` / `POST /v1/budgets` | Budget CRUD |
 | `GET /v1/policies` / `POST /v1/policies` | Policy CRUD |
 | `GET /v1/interventions` | Circuit breaker history |
@@ -111,6 +111,19 @@ Full definitions, relations, and invariants live in `ontology.md`. Summary of th
 | `GET /v1/export/focus?from=&to=` | FOCUS export (Pro+) |
 
 Auth: session + API keys per workspace; SSO/SAML on Team tier and up. All endpoints are workspace-scoped; cross-workspace access returns 403.
+
+### 4.3 Schema contracts at component boundaries
+
+Every internal component boundary has a **typed, versioned schema contract**, validated at the boundary — never trusted on faith:
+
+| Boundary | Contract |
+|---|---|
+| Ingestion → Attribution | `UsageEvent` schema (FOCUS 1.4 + `trace_id?`); malformed events go to the dead-letter queue |
+| Attribution → Policy | `CostRecord` schema with lineage fields; a record without lineage is rejected |
+| Policy → API / Dashboard | `Intervention` + `Budget` state schemas; state transitions only via the FSM |
+| API → Dashboard | Versioned REST response types (`v1`); breaking changes bump the API version |
+
+Contracts are defined as types in the shared packages (`packages/focus`, `packages/policy-dsl`) and enforced by tests: a boundary that accepts an untyped payload is a bug. (Source: research report 2026-11-29 §1 — typed schema contracts are table stakes for multi-agent systems.)
 
 ## 5. Policy engine (FSM)
 
@@ -128,6 +141,8 @@ Transitions:
   ACTIONED → OK      new billing period, or manual reset by an admin
   WARNING → OK       spend falls below threshold (e.g. after a reroute)
 ```
+
+**Per-run USD budget enforcement (first-class).** In addition to period budgets, a *per-run* USD budget is a first-class policy component: the FSM evaluates a run's spend as it accrues, summed across every vendor and gateway the run touches (cross-vendor), and enforces **pre-spend** — the breaker fires *before* the cost is incurred (pause / reroute / hold), not only after a period budget is breached. A run that would exceed its per-run budget is stopped mid-run; the ledger records the spend up to the stop point and the intervention that stopped it.
 
 - Policies are data, not code: defined in the policy DSL (`packages/policy-dsl`), versioned, and validated before activation.
 - Every transition writes an `audit_entry` with the policy id, the triggering spend snapshot, and the resulting state.

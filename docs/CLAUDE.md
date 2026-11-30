@@ -1,6 +1,8 @@
 # CLAUDE.md — Instructions for Claude Code sessions working on LedgerLens
 
 > Read this file first, in every session, before doing anything else. Then read `PRD.md`, `ontology.md`, and `SDD.md`. If any of those files conflict with this one, the ontology wins on vocabulary, the PRD wins on product scope, and this file wins on process.
+>
+> Restate the invariant list in the brief of every fresh session — never mutate a ledger row, never put generative AI in the ledger, never guess at ledger ambiguity, never bypass workspace isolation. Do not assume the invariants carry over from a previous session; a fresh session or subagent starts with no rules unless they are restated.
 
 ## What this project is
 

@@ -91,6 +91,7 @@ Optional savings share: 10% of measured, verified savings in year one, capped at
 | SOC 2 Type I | in progress | Feb 24, 2027 |
 | MRR | $10K | Feb 24, 2027 |
 | Attribution accuracy | 100% of ingested spend allocated; conservation invariant holds on every run (see `testing.md`) | every release |
+| Cost per resolved task | tracked as the value metric (see §4.4) | every release |
 
 **North-star (assumption, to be confirmed):** dollars of runaway spend stopped per month, as measured by the audit log — the number that proves the product pays for itself.
 
@@ -104,4 +105,4 @@ Optional savings share: 10% of measured, verified savings in year one, capped at
 
 ## 8. Competitive note
 
-Microsoft shipped FinOps-for-AI natively at Ignite (Nov 17, 2026): Agent 365 Cost Management with hard per-agent spending caps. Single-vendor cost views will be free inside each vendor's stack. **The wedge is cross-vendor:** one ledger across all gateways, assistants, and SaaS agents, plus enforcement — not a cost view.
+Microsoft shipped FinOps-for-AI natively at Ignite (Nov 17, 2026): Agent 365 Cost Management with hard per-agent spending caps — but only inside one tenant, only per user/agent per month, and with no per-run, cross-vendor, or pre-spend enforcement (Azure OpenAI has no hard cap at all). Single-vendor cost views will be free inside each vendor's stack. **The wedge is cross-vendor, per-run, and pre-spend:** one ledger across all gateways, assistants, and SaaS agents; enforcement that stops a run *before* the money is spent, not after the month's budget is gone; ledger-grade attribution finance can re-derive and sign; and SMB/API-first pricing ($99–$299/mo) against Microsoft's enterprise tenant model. The value metric is **cost per resolved task** — the number a pilot team can verify against its own tickets, not a dashboard total.
